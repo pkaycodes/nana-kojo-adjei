@@ -82,7 +82,9 @@ zip -r ../nanaadjei-hostinger.zip . \
 
 The live site is deployed from the `main` branch into `public_html` through hPanel → **Advanced → Git**. The repository is public, so Hostinger can read it without a deploy key.
 
-The deployment is not triggered by a GitHub webhook. After pushing a change, open hPanel → **Git**, confirm the branch is `main`, then run **Deploy** / **Update from remote** and purge the cache. Changes under `_qa/`, `README.md` and `.gitignore` do not need to be deployed; the page itself is only `index.html`, `styles.css`, `script.js`, `404.html`, `.htaccess` and `assets/`.
+Pushes to `main` are picked up automatically even though no GitHub webhook is registered; the panel appears to poll the repository. If a change has not appeared after a minute or two, open hPanel → **Git**, confirm the branch is `main`, run **Deploy** / **Update from remote**, then purge the cache.
+
+Because Git deploys the whole repository, `.htaccess` returns a 404 for `README.md`, `_qa/`, `.git/` and `.gitignore`. Only `index.html`, `styles.css`, `script.js`, `404.html`, `.htaccess` and `assets/` are part of the public site.
 
 The domain must already be pointed at Hostinger (nameservers or an A record). Hostinger's own DNS dashboard is the simplest route.
 
@@ -209,7 +211,7 @@ AUDIT_PAGE='https://nanaadjei.com/?audit=' node _qa/audit.mjs
 
 `node _qa/audit.mjs` writes `_qa/audit-report.json` and exits non-zero if any check fails.
 
-Delete `_qa/` from the deployed folder.
+The production ZIP excludes `_qa/`; the Git deployment still contains it, but `.htaccess` blocks it from being served.
 
 ## Content and rights notes before launch
 

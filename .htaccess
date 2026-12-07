@@ -20,6 +20,9 @@ ErrorDocument 404 /404.html
   # Canonical host: nanaadjei.com, never www.
   RewriteCond %{HTTP_HOST} ^www\.nanaadjei\.com$ [NC]
   RewriteRule ^ https://nanaadjei.com%{REQUEST_URI} [L,R=301]
+
+  # Repository-only files are deployed by Git but are not part of the site.
+  RewriteRule ^(?:README\.md|_qa(?:/|$)|\.git(?:/|$)|\.gitignore)$ - [R=404,L,NC]
 </IfModule>
 
 # ---------- Compression ----------
