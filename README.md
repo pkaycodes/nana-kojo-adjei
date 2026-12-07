@@ -2,9 +2,9 @@
 
 The personal brand site for Ghanaian-British businessman, entrepreneur and DJ Nana Kojo Adjei — known as French Kiss DJ (FK).
 
-**Live domain:** [nanaadjei.com](https://nanaadjei.com/)
+**Live domain:** [nanaadjei.com](https://nanaadjei.com/) — deployed from `main` to Hostinger.
 
-**Repository:** [github.com/pkaycodes/nana-kojo-adjei](https://github.com/pkaycodes/nana-kojo-adjei) (private)
+**Repository:** [github.com/pkaycodes/nana-kojo-adjei](https://github.com/pkaycodes/nana-kojo-adjei) (public)
 
 The site is built as a digital cover story in six chapters: the man first, the work second, the life between Accra and London running through both.
 
@@ -78,9 +78,11 @@ zip -r ../nanaadjei-hostinger.zip . \
 
 `.htaccess` redirects `http://` to `https://`, redirects `www.` to the bare domain, compresses text assets, caches fonts and images for a year, and sets basic security headers. If the host reports a redirect loop, disable the HTTPS block in `.htaccess` and use hPanel's **Force HTTPS** switch instead.
 
-### Optional: deploy from GitHub
+### Deploy from GitHub
 
-If the Hostinger plan includes Git deployment, open **Advanced → Git** in hPanel, connect the GitHub repository, choose the production branch and deploy it into `public_html`. Because this repository contains the QA folder, exclude `_qa/` from the deployment target if the panel allows it; otherwise use the ZIP above for production.
+The live site is deployed from the `main` branch into `public_html` through hPanel → **Advanced → Git**. The repository is public, so Hostinger can read it without a deploy key.
+
+The deployment is not triggered by a GitHub webhook. After pushing a change, open hPanel → **Git**, confirm the branch is `main`, then run **Deploy** / **Update from remote** and purge the cache. Changes under `_qa/`, `README.md` and `.gitignore` do not need to be deployed; the page itself is only `index.html`, `styles.css`, `script.js`, `404.html`, `.htaccess` and `assets/`.
 
 The domain must already be pointed at Hostinger (nameservers or an A record). Hostinger's own DNS dashboard is the simplest route.
 
@@ -149,7 +151,7 @@ The portraits and DJ photography were sourced from the public brand sites `kojoa
 ### Social card and icons
 
 - `assets/og.jpg` — 1200 × 630 share card
-- `assets/favicon.svg` — bone square, ink N, oxblood dot
+- `assets/favicon.svg` — ink square, bone N, camel dot
 - `assets/apple-touch-icon.png` — 180 × 180
 
 The share-card source is `_qa/og-card.html`. It uses the cover portrait and the same Bodoni/Archivo system as the page. If the portrait or copy changes, update that template and run `node _qa/export-og.mjs` to regenerate the JPEG.
@@ -195,7 +197,14 @@ node _qa/sections.mjs     # full-height section captures at 1440 and 390
 node _qa/cover-check.mjs  # cover crop at seven target widths
 node _qa/venture-states.mjs # venture hover and keyboard-focus states
 node _qa/audit.mjs        # structure, overflow, fonts, images, menu, form and reduced motion
+node _qa/live-shots.mjs   # live-domain cover, phone cover and 404 screenshots
 node _qa/export-og.mjs    # rebuild assets/og.jpg from _qa/og-card.html
+```
+
+To run the same audit against the deployed site:
+
+```bash
+AUDIT_PAGE='https://nanaadjei.com/?audit=' node _qa/audit.mjs
 ```
 
 `node _qa/audit.mjs` writes `_qa/audit-report.json` and exits non-zero if any check fails.

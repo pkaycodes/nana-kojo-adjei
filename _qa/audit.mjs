@@ -6,11 +6,12 @@ import { fileURLToPath } from "node:url";
    Nana Kojo Adjei — Issue 01
    Structural, responsive, interaction and reduced-motion audit.
    Usage: node _qa/audit.mjs
-   Requires: python3 -m http.server 8000 and Chrome on :9222
+   Live:  AUDIT_PAGE=https://nanaadjei.com/?audit= node _qa/audit.mjs
+   Requires: Chrome on :9222, plus python3 -m http.server 8000 for local runs
    ========================================================= */
 
 const HOST = "http://127.0.0.1:9222";
-const PAGE = "http://localhost:8000/?audit=";
+const PAGE = process.env.AUDIT_PAGE || "http://localhost:8000/?audit=";
 const OUT = fileURLToPath(new URL("./", import.meta.url));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -122,11 +123,22 @@ async function setMotion(value) {
   });
 }
 
+async function waitFor(expression, timeout = 20000) {
+  const start = Date.now();
+  while (Date.now() - start < timeout) {
+    const ready = await evaluate(expression).catch(() => false);
+    if (ready) return true;
+    await sleep(250);
+  }
+  throw new Error(`Timed out waiting for ${expression}`);
+}
+
 async function fresh(width, height) {
   await setViewport(width, height);
   await setMotion("no-preference");
   await send("Page.navigate", { url: PAGE + Date.now() });
-  await sleep(1900);
+  await waitFor(`document.readyState === 'complete' && !!document.querySelector('.cover__title')`);
+  await sleep(400);
   await evaluate(`
     (async () => {
       await document.fonts.ready;
