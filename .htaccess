@@ -22,7 +22,7 @@ ErrorDocument 404 /404.html
   RewriteRule ^ https://nanaadjei.com%{REQUEST_URI} [L,R=301]
 
   # Repository-only files are deployed by Git but are not part of the site.
-  RewriteRule ^(?:README\.md|_qa(?:/|$)|\.git(?:/|$)|\.gitignore)$ - [R=404,L,NC]
+  RewriteRule ^(?:README\.md|\.gitignore|_qa(?:/.*)?|\.git(?:/.*)?)$ - [R=404,L,NC]
 </IfModule>
 
 # ---------- Compression ----------
