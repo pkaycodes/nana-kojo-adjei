@@ -1,0 +1,24 @@
+{
+  "name": "Nana Kojo Adjei — Accra / London",
+  "short_name": "Nana Kojo",
+  "description": "A digital cover story in six chapters — the story, ventures and sound of Nana Kojo Adjei, between Accra and London.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f1ebdd",
+  "theme_color": "#f1ebdd",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

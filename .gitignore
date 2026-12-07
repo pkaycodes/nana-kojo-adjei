@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+
+# Generated QA screenshots and reports
+_qa/*.png
+_qa/*.jpg
+_qa/audit-report.json
+
+# Local deployment archives
+*.zip

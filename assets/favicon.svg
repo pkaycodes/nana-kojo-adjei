@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">Nana Kojo Adjei</title>
+  <rect width="64" height="64" fill="#15130f"/>
+  <rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#b08a5d" stroke-width="1" stroke-opacity=".65"/>
+  <path d="M17 46V18l22 27V18" fill="none" stroke="#f1ebdd" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
+  <circle cx="48" cy="45" r="4.4" fill="#b08a5d"/>
+</svg>

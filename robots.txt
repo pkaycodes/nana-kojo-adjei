@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nanaadjei.com/sitemap.xml
+
+# A portrait, Accra / London.
