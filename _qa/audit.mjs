@@ -1,5 +1,6 @@
 import process from "node:process";
 import fs from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 
 /* =========================================================
    Nana Kojo Adjei — Issue 01
@@ -10,7 +11,7 @@ import fs from "node:fs/promises";
 
 const HOST = "http://127.0.0.1:9222";
 const PAGE = "http://localhost:8000/?audit=";
-const OUT = "/Users/stackzz/Documents/Default Project/nana-kojo-adjei/_qa";
+const OUT = fileURLToPath(new URL("./", import.meta.url));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const results = [];

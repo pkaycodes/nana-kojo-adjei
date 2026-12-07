@@ -4,6 +4,8 @@ The personal brand site for Ghanaian-British businessman, entrepreneur and DJ Na
 
 **Live domain:** [nanaadjei.com](https://nanaadjei.com/)
 
+**Repository:** [github.com/pkaycodes/nana-kojo-adjei](https://github.com/pkaycodes/nana-kojo-adjei) (private)
+
 The site is built as a digital cover story in six chapters: the man first, the work second, the life between Accra and London running through both.
 
 > The man behind the work — and the life behind the name.
