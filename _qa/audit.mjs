@@ -325,7 +325,7 @@ check(
   `${structure.fontFamilies.display.split(",")[0]} / ${structure.fontFamilies.body.split(",")[0]} — ${structure.fonts.loaded.join(", ")}`
 );
 check("Canonical URL", structure.canonical === "https://nanaadjei.com/", structure.canonical);
-check("OG image declared", /assets\/og\.jpg$/.test(structure.ogImage || ""), structure.ogImage);
+check("OG image declared", /assets\/og\.jpg(\?.*)?$/.test(structure.ogImage || ""), structure.ogImage);
 check("Theme colour is paper", structure.themeColor === "#f2eee4", structure.themeColor);
 check("Web manifest linked", structure.manifest === "site.webmanifest", structure.manifest);
 check("Title is set", /Nana Kojo Adjei/.test(structure.title), structure.title);
