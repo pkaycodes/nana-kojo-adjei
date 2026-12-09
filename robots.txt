@@ -3,4 +3,4 @@ Allow: /
 
 Sitemap: https://nanaadjei.com/sitemap.xml
 
-# A portrait, Accra / London.
+# A life in six parts, Accra / London.

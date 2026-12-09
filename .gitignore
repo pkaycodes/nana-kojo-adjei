@@ -4,6 +4,8 @@ Thumbs.db
 # Generated QA screenshots and reports
 _qa/*.png
 _qa/*.jpg
+_qa/*-report.json
+_qa/*-output.txt
 _qa/audit-report.json
 
 # Local deployment archives

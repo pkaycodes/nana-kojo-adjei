@@ -4,16 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Nana Kojo Adjei</title>
-  <meta name="description" content="This page is not part of Issue 01. Return to the cover of Nana Kojo Adjei’s portrait.">
+  <meta name="description" content="This page is not part of Study 01. Return to the cover of Nana Kojo Adjei — a life in six parts, between Accra and London.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#f1ebdd">
+  <meta name="theme-color" content="#f2eee4">
   <meta name="color-scheme" content="light">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-  <link rel="preload" href="/assets/fonts/bodoni-moda.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/bodoni-moda-italic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="preload" href="/assets/fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/fraunces-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/space-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/styles.css?v=study01">
 
   <style>
     .error-page {
@@ -21,7 +22,7 @@
       flex-direction: column;
       min-height: 100vh;
       min-height: 100svh;
-      background: var(--bone);
+      background: var(--paper);
     }
 
     .error-bar {
@@ -33,56 +34,53 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .error-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.7rem;
-      color: var(--ink);
-      font-family: var(--font-display);
-      font-size: 1.08rem;
-      line-height: 1;
+    .error-bar .brand {
       text-decoration: none;
     }
 
-    .error-monogram {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 2.5rem;
-      padding: 0.34rem 0.38rem 0.28rem;
-      border: 1px solid currentColor;
-      font-size: 0.92rem;
-      letter-spacing: 0.045em;
+    .error-bar__meta {
+      color: var(--muted);
+      text-align: right;
     }
 
     .error-main {
       display: grid;
-      grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
-      align-items: end;
+      grid-template-columns: minmax(0, 1.2fr) minmax(20rem, 0.8fr);
+      align-items: stretch;
       flex: 1;
-      gap: clamp(2rem, 6vw, 7rem);
-      padding-block: clamp(3.5rem, 9vw, 8rem);
+      gap: clamp(2rem, 5vw, 5.5rem);
+      padding-block: clamp(2.6rem, 6vw, 5.5rem);
+    }
+
+    .error-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-width: 0;
+      max-width: 44rem;
     }
 
     .error-title {
-      margin-top: 1.1rem;
+      margin-top: clamp(1rem, 2.5vw, 1.6rem);
       font-family: var(--font-display);
-      font-size: clamp(2.9rem, 5.4vw, 5.6rem);
-      font-weight: 400;
-      line-height: 0.98;
-      letter-spacing: -0.035em;
+      font-size: clamp(2.9rem, 6.6vw, 6rem);
+      font-weight: 300;
+      line-height: 0.94;
+      letter-spacing: -0.045em;
       text-wrap: balance;
     }
 
     .error-title em {
+      color: var(--cobalt);
       font-style: italic;
+      font-weight: 300;
     }
 
     .error-lede {
       max-width: 38ch;
-      margin-top: 1.6rem;
-      color: rgba(21, 19, 15, 0.78);
-      font-size: 0.95rem;
+      margin-top: clamp(1.2rem, 2.4vw, 1.8rem);
+      color: var(--ink-soft);
+      font-size: clamp(0.98rem, 1.2vw, 1.08rem);
       line-height: 1.65;
     }
 
@@ -90,76 +88,281 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1.2rem;
-      margin-top: 2.2rem;
+      gap: 1rem 1.6rem;
+      margin-top: clamp(1.8rem, 3.4vw, 2.6rem);
+    }
+
+    .error-note {
+      max-width: 34ch;
+      margin-top: 1.4rem;
+      color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      line-height: 1.7;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .error-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+      padding: clamp(1.5rem, 3.4vw, 2.8rem);
+      background: var(--cobalt);
+      color: var(--paper);
+    }
+
+    .error-panel .label {
+      color: var(--paper-deep);
     }
 
     .error-code {
-      justify-self: end;
-      color: transparent;
+      margin-top: 0.4rem;
       font-family: var(--font-display);
-      font-size: clamp(8rem, 19vw, 17rem);
-      line-height: 0.7;
-      letter-spacing: -0.06em;
-      -webkit-text-stroke: 1px rgba(90, 31, 40, 0.42);
+      font-size: clamp(5rem, 11vw, 9rem);
+      font-weight: 300;
+      line-height: 0.78;
+      letter-spacing: -0.07em;
+      color: var(--paper);
       user-select: none;
+    }
+
+    .error-code span {
+      display: inline-block;
+      font-style: italic;
+    }
+
+    .error-index {
+      margin-top: 2rem;
+    }
+
+    .error-index__title {
+      margin-bottom: 0.4rem;
+      color: var(--paper-deep);
+    }
+
+    .error-link {
+      display: grid;
+      grid-template-columns: 2.1rem minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.9rem;
+      padding: 0.8rem 0.6rem;
+      border-top: 1px solid var(--line-light);
+      color: var(--paper);
+      transition: background-color 0.3s var(--ease), color 0.3s var(--ease),
+        padding 0.3s var(--ease);
+    }
+
+    .error-link:last-child {
+      border-bottom: 1px solid var(--line-light);
+    }
+
+    .error-link__num {
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      letter-spacing: 0.05em;
+      color: var(--paper-deep);
+      transition: color 0.3s var(--ease);
+    }
+
+    .error-link__name {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.1vw, 1.75rem);
+      font-weight: 340;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+
+    .error-link__arrow {
+      font-size: 1rem;
+      line-height: 1;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .error-link:hover,
+    .error-link:focus-visible {
+      padding-left: 1rem;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .error-link:hover .error-link__num,
+    .error-link:focus-visible .error-link__num {
+      color: var(--clay);
+    }
+
+    .error-link:hover .error-link__arrow,
+    .error-link:focus-visible .error-link__arrow {
+      transform: translate(2px, -2px);
+    }
+
+    .error-panel :focus-visible {
+      outline-color: var(--paper);
+    }
+
+    .error-panel .error-link:focus-visible {
+      outline-color: var(--ink);
     }
 
     .error-foot {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      gap: 1rem;
+      gap: 0.6rem 1.5rem;
       padding-block: 1.1rem;
       border-top: 1px solid var(--line);
       color: var(--muted);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
+      font-family: var(--font-mono);
+      font-size: 0.58rem;
+      line-height: 1.6;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
     }
 
-    @media (max-width: 860px) {
+    .error-foot a {
+      text-decoration: underline;
+      text-underline-offset: 0.3em;
+    }
+
+    .error-foot a:hover {
+      color: var(--cobalt);
+    }
+
+    @media (max-width: 900px) {
       .error-main {
         grid-template-columns: 1fr;
         align-items: start;
-        gap: 2.5rem;
+        gap: 2.4rem;
+        padding-block: 2.4rem 3rem;
+      }
+
+      .error-copy {
+        max-width: none;
+      }
+
+      .error-title {
+        font-size: clamp(2.8rem, 10vw, 4.6rem);
+      }
+
+      .error-panel {
+        gap: 1.4rem;
       }
 
       .error-code {
-        justify-self: start;
-        order: -1;
-        font-size: clamp(6rem, 28vw, 10rem);
+        font-size: clamp(5rem, 22vw, 8rem);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .error-bar__extra {
+        display: none;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .error-bar__meta {
+        font-size: 0.55rem;
+      }
+
+      .error-link {
+        grid-template-columns: 1.7rem minmax(0, 1fr) auto;
+        gap: 0.7rem;
+        padding-block: 0.75rem;
+      }
+
+      .error-actions .btn {
+        width: 100%;
       }
     }
   </style>
 </head>
 <body class="error-page">
   <a class="skip-link" href="#main">Skip to content</a>
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <symbol id="nka-logo" viewBox="0 0 334.47726 241.8529">
+      <g fill="currentColor" fill-rule="evenodd">
+        <g transform="translate(-138.7614 653.2452) scale(1 -1)">
+          <path d="M 138.7614 642.3103 L 138.7614 588.9226 L 154.842 588.9226 L 154.842 645.9124 L 194.8506 588.9226 L 200.511 588.9226 L 216.5916 588.9226 L 216.5916 653.2452 L 200.511 653.2452 L 200.511 608.927 L 164.8763 653.2452 L 154.842 653.2452 L 149.6962 653.2452 Z"/>
+          <path d="M 224.3103 642.3103 L 224.3103 621.0839 L 224.3103 608.2194 L 224.3103 588.9226 L 240.391 588.9226 L 240.391 608.2194 L 286.06 608.2194 L 286.06 588.9226 L 302.1406 588.9226 L 302.1406 608.2194 L 302.1406 621.0839 L 302.1406 642.3103 L 291.2058 653.2452 L 286.06 653.2452 L 240.391 653.2452 L 235.2452 653.2452 Z M 240.391 637.9364 L 286.06 637.9364 L 286.06 621.0839 L 240.391 621.0839 Z"/>
+          <path d="M 309.8594 642.3103 L 309.8594 588.9226 L 325.94 588.9226 L 325.94 645.9124 L 365.9486 588.9226 L 371.609 588.9226 L 387.6897 588.9226 L 387.6897 653.2452 L 371.609 653.2452 L 371.609 608.927 L 335.9743 653.2452 L 325.94 653.2452 L 320.7942 653.2452 Z"/>
+          <path d="M 395.4084 642.3103 L 395.4084 621.0839 L 395.4084 608.2194 L 395.4084 588.9226 L 411.489 588.9226 L 411.489 608.2194 L 457.158 608.2194 L 457.158 588.9226 L 473.2386 588.9226 L 473.2386 608.2194 L 473.2386 621.0839 L 473.2386 642.3103 L 462.3038 653.2452 L 457.158 653.2452 L 411.489 653.2452 L 406.3432 653.2452 Z M 411.489 637.9364 L 457.158 637.9364 L 457.158 621.0839 L 411.489 621.0839 Z"/>
+          <path d="M 215.6268 581.2039 L 187.5178 581.2039 L 163.3326 533.2193 L 163.2039 533.4122 L 163.2039 581.2039 L 158.3154 581.2039 L 138.7614 561.6498 L 138.7614 458.991 L 163.2039 458.991 L 163.2039 506.7827 L 163.3326 506.9757 L 187.5178 458.991 L 215.6268 458.991 L 172.595 520.0974 Z"/>
+          <path d="M 224.6319 458.991 L 281.9434 458.991 L 301.4974 478.545 L 301.4974 581.2039 L 244.186 581.2039 L 224.6319 561.6498 Z M 258.8516 556.7614 L 277.0549 556.7614 L 277.0549 493.2106 L 267.2778 483.4336 L 249.0746 483.4336 L 249.0746 546.9843 Z"/>
+          <path d="M 362.9254 581.2039 L 387.3681 581.2039 L 387.3681 458.991 L 330.0566 458.991 L 310.5026 478.545 L 310.5026 483.4336 L 362.9254 483.4336 Z"/>
+          <path d="M 396.3732 458.991 L 453.6846 458.991 L 473.2386 478.545 L 473.2386 581.2039 L 415.9273 581.2039 L 396.3732 561.6498 Z M 430.5928 556.7614 L 448.7961 556.7614 L 448.7961 493.2106 L 439.019 483.4336 L 420.8158 483.4336 L 420.8158 546.9843 Z"/>
+          <path d="M 224.1817 444.5185 L 224.1817 431.3323 L 224.1817 422.7131 L 224.1817 411.3923 L 234.9236 411.3923 L 234.9236 422.7131 L 245.6011 422.7131 L 245.6011 411.3923 L 256.343 411.3923 L 256.343 422.7131 L 256.343 431.3323 L 256.343 444.5185 L 249.5891 451.2723 L 245.6011 451.2723 L 234.9236 451.2723 L 230.9356 451.2723 Z M 234.9236 441.045 L 245.6011 441.045 L 245.6011 431.3323 L 234.9236 431.3323 Z"/>
+          <path d="M 262.132 411.3923 L 287.5394 411.3923 L 294.2933 418.1462 L 294.2933 444.5185 L 287.5394 451.2723 L 268.8858 451.2723 L 262.132 444.5185 Z M 283.5514 440.5304 L 283.5514 422.1342 L 272.8738 422.1342 L 272.8738 440.5304 Z"/>
+          <path d="M 321.5018 451.2723 L 332.2436 451.2723 L 332.2436 411.3923 L 306.8362 411.3923 L 300.0823 418.1462 L 300.0823 422.1342 L 321.5018 422.1342 Z"/>
+          <path d="M 338.0326 444.5185 L 338.0326 442.1385 L 338.0326 435.6419 L 338.0326 427.0227 L 338.0326 420.5262 L 338.0326 411.3923 L 348.7745 411.3923 L 370.1939 411.3923 L 370.1939 420.5262 L 348.7745 420.5262 L 348.7745 427.0227 L 365.6914 427.0227 L 365.6914 435.6419 L 348.7745 435.6419 L 348.7745 442.1385 L 370.1939 442.1385 L 370.1939 451.2723 L 348.7745 451.2723 L 344.7865 451.2723 Z"/>
+          <path d="M 375.983 444.5185 L 382.7368 451.2723 L 386.7248 451.2723 L 386.7248 411.3923 L 375.983 411.3923 Z"/>
+        </g>
+        <rect x="0.0000" y="220.6264" width="73.83776" height="2.57296"/>
+        <rect x="260.6395" y="220.6264" width="73.83776" height="2.57296"/>
+      </g>
+    </symbol>
+  </svg>
 
-  <header class="error-bar shell">
-    <a class="error-brand" href="/" aria-label="Nana Kojo Adjei — back to the cover">
-      <span class="error-monogram" aria-hidden="true">NKA</span>
-      <span>Nana Kojo Adjei</span>
+  <header class="error-bar wrap">
+    <a class="brand" href="/" aria-label="Nana Kojo Adjei — back to the cover">
+      <svg class="brand__mark" aria-hidden="true"><use href="#nka-logo"></use></svg>
+      <span class="brand__tag" aria-hidden="true">Study 01</span>
     </a>
-    <p class="label label--muted">Issue 01 · Accra / London</p>
+    <p class="label error-bar__meta">Error 404<span class="error-bar__extra"> · Out of print</span></p>
   </header>
 
-  <main class="error-main shell" id="main">
-    <div>
-      <p class="label"><span class="label__dot"></span> Error 404</p>
-      <h1 class="error-title">This page<br><em>isn’t in the issue.</em></h1>
-      <p class="error-lede">The address may have moved, or the page may never have existed. The portrait, the six ventures and the sound are all still on the cover.</p>
+  <main class="error-main wrap" id="main">
+    <div class="error-copy">
+      <p class="eyebrow"><span class="eyebrow__dot" aria-hidden="true"></span> Error 404</p>
+      <h1 class="error-title">This page<br>isn’t in <em>the&nbsp;study.</em></h1>
+      <p class="error-lede">The address may have moved, or the page may never have existed. The cover, the six ventures and the sound are all still here.</p>
       <div class="error-actions">
-        <a class="btn btn--ink" href="/">Back to the cover <span aria-hidden="true">↗</span></a>
-        <a class="link-underline" href="/#work">See the ventures <span aria-hidden="true">↗</span></a>
+        <a class="btn btn--primary" href="/">Back to the cover <span aria-hidden="true">↗</span></a>
+        <a class="text-link" href="mailto:fkmediahouse@gmail.com">fkmediahouse@gmail.com</a>
       </div>
+      <p class="error-note">Looking for something specific? The chapters are listed alongside.</p>
     </div>
-    <p class="error-code" aria-hidden="true">404</p>
+
+    <aside class="error-panel" aria-label="The study continues">
+      <div>
+        <p class="label">NKA / Study 01</p>
+        <p class="error-code" aria-hidden="true">4<span>0</span>4</p>
+      </div>
+
+      <nav class="error-index" aria-label="Site chapters">
+        <p class="label error-index__title">Continue reading</p>
+        <a class="error-link" href="/#story">
+          <span class="error-link__num">01</span>
+          <span class="error-link__name">Story</span>
+          <span class="error-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="error-link" href="/#work">
+          <span class="error-link__num">02</span>
+          <span class="error-link__name">Ventures</span>
+          <span class="error-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="error-link" href="/#sound">
+          <span class="error-link__num">03</span>
+          <span class="error-link__name">Sound</span>
+          <span class="error-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="error-link" href="/#gallery">
+          <span class="error-link__num">05</span>
+          <span class="error-link__name">Gallery</span>
+          <span class="error-link__arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="error-link" href="/#contact">
+          <span class="error-link__num">06</span>
+          <span class="error-link__name">Contact</span>
+          <span class="error-link__arrow" aria-hidden="true">↗</span>
+        </a>
+      </nav>
+    </aside>
   </main>
 
-  <footer class="error-foot shell">
+  <footer class="error-foot wrap">
     <p>© 2026 Nana Kojo Adjei · nanaadjei.com</p>
+    <p><a href="mailto:fkmediahouse@gmail.com">fkmediahouse@gmail.com</a></p>
     <p>Accra / London</p>
   </footer>
 </body>

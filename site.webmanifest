@@ -1,12 +1,12 @@
 {
-  "name": "Nana Kojo Adjei — Accra / London",
+  "name": "Nana Kojo Adjei — A Life in Six Parts",
   "short_name": "Nana Kojo",
-  "description": "A digital cover story in six chapters — the story, ventures and sound of Nana Kojo Adjei, between Accra and London.",
+  "description": "A study in six parts — the ventures, craft and sound of Nana Kojo Adjei, between Accra and London.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f1ebdd",
-  "theme_color": "#f1ebdd",
+  "background_color": "#f2eee4",
+  "theme_color": "#f2eee4",
   "icons": [
     {
       "src": "assets/favicon.svg",

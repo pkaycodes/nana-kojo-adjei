@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
   <title id="title">Nana Kojo Adjei</title>
-  <rect width="64" height="64" fill="#15130f"/>
-  <rect x="3.5" y="3.5" width="57" height="57" fill="none" stroke="#b08a5d" stroke-width="1" stroke-opacity=".65"/>
-  <path d="M17 46V18l22 27V18" fill="none" stroke="#f1ebdd" stroke-width="4.2" stroke-linecap="square" stroke-linejoin="miter"/>
-  <circle cx="48" cy="45" r="4.4" fill="#b08a5d"/>
+  <rect width="64" height="64" fill="#1f35e6"/>
+  <g transform="translate(4 8.859460723472385) scale(0.7195150468584174) translate(-138.7614 653.2452) scale(1 -1)">
+    <path fill="#f2eee4" d="M 138.7614 642.3103 L 138.7614 588.9226 L 154.842 588.9226 L 154.842 645.9124 L 194.8506 588.9226 L 200.511 588.9226 L 216.5916 588.9226 L 216.5916 653.2452 L 200.511 653.2452 L 200.511 608.927 L 164.8763 653.2452 L 154.842 653.2452 L 149.6962 653.2452 Z"/>
+  </g>
 </svg>

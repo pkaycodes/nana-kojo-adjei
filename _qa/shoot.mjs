@@ -107,7 +107,8 @@ async function captureViewport({ label, width, height, mobile, scale }) {
 
   const sections = [
     ["top", "top"],
-    ["contents", "#contents"],
+    ["preface", "#preface"],
+    ["index", "#index"],
     ["story", "#story"],
     ["work", "#work"],
     ["sound", "#sound"],
